@@ -14,12 +14,10 @@ export interface AuthTokens {
   refresh: string;
 }
 
+export type AuthResponse = AuthTokens;
+
 export interface User {
   id: number;
   username: string;
   email: string;
-}
-
-export interface AuthResponse extends AuthTokens {
-  user?: User;
 }

@@ -1,22 +1,25 @@
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
+from rest_framework import generics
 
 from .models import Article
+from .serializers import ArticleSerializer
 
 
-@api_view(["GET"])
-def news_list(request):
-    articles = Article.objects.all()
+class ArticleListView(generics.ListAPIView):
+    queryset = (
+        Article.objects
+        .select_related("source", "category")
+        .all()
+    )
 
-    data = []
+    serializer_class = ArticleSerializer
 
-    for article in articles:
-        data.append({
-            "id": article.id,
-            "title": article.title,
-            "source": article.source,
-            "category": article.category,
-            "created_at": article.created_at,
-        })
 
-    return Response(data)
+class ArticleDetailView(generics.RetrieveAPIView):
+    queryset = (
+        Article.objects
+        .select_related("source", "category")
+        .all()
+    )
+
+    serializer_class = ArticleSerializer
+    lookup_field = "slug"

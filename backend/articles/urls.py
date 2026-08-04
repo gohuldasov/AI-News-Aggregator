@@ -1,6 +1,19 @@
 from django.urls import path
-from .views import news_list
+
+from .views import (
+    ArticleListView,
+    ArticleDetailView,
+)
 
 urlpatterns = [
-    path("", news_list),
+    path(
+        "articles/",
+        ArticleListView.as_view(),
+        name="article-list",
+    ),
+    path(
+        "articles/<slug:slug>/",
+        ArticleDetailView.as_view(),
+        name="article-detail",
+    ),
 ]

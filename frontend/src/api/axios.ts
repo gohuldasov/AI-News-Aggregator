@@ -7,4 +7,16 @@ const api = axios.create({
   },
 });
 
+api.interceptors.request.use((config) => {
+  const stored = localStorage.getItem("tokens");
+
+  if (stored) {
+    const tokens = JSON.parse(stored);
+
+    config.headers.Authorization = `Bearer ${tokens.access}`;
+  }
+
+  return config;
+});
+
 export default api;
