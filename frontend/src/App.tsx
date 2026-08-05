@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-
+import ArticleDetail from "./pages/ArticleDetail";
 import Home from "./pages/Home";
 import Bookmarks from "./pages/Bookmarks";
 import Categories from "./pages/Categories";
@@ -23,6 +23,10 @@ function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route
+            path="/article/:slug"
+            element={<ArticleDetail />}
+          />
           <Route path="/bookmarks" element={<Bookmarks />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/profile" element={<Profile />} />

@@ -1,16 +1,24 @@
 from django.urls import path
 
 from .views import (
+    CategoryListView,
     ArticleListView,
     ArticleDetailView,
 )
 
 urlpatterns = [
     path(
+        "categories/",
+        CategoryListView.as_view(),
+        name="category-list",
+    ),
+
+    path(
         "articles/",
         ArticleListView.as_view(),
         name="article-list",
     ),
+
     path(
         "articles/<slug:slug>/",
         ArticleDetailView.as_view(),

@@ -9,7 +9,7 @@ urlpatterns = [
 
     path("api/news/", include("articles.urls")),
     path("api/auth/", include("accounts.urls")),
-
+    path("api/bookmarks/", include("bookmarks.urls")),
     path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
 ]
